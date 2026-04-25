@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Richard Flash — Le Zoukeur Afro du Bénin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+/* =============================================
+   VARIABLES & RESET
+   ============================================= */
+:root {
+  --gold:        #C9992A;
+  --gold-light:  #E8C36A;
+  --gold-pale:   #F5E6C0;
+  --cream:       #FAF6EE;
+  --ivory:       #FFF8ED;
+  --burgundy:    #7C1D2E;
+  --burgundy-lt: #A0394C;
+  --charcoal:    #1E1A14;
+  --warm-grey:   #6B6257;
+  --white:       #FFFFFF;
+  --radius:      12px;
+  --shadow:      0 20px 60px rgba(201,153,42,0.15);
+  --shadow-sm:   0 4px 20px rgba(0,0,0,0.08);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:#FAF6EE;
+  color:var(--charcoal);
+  font-family:'Montserrat',sans-serif;
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* =============================================
+   PRELOADER / INTRO ANIMATION
+   ============================================= */
+#preloader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--charcoal);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  transition:opacity 0.8s ease, visibility 0.8s ease;
+}
+#preloader.done{opacity:0;visibility:hidden;}
+
+.pre-logo{
+  font-family:'Cinzel Decorative',serif;
+  color:var(--gold);
+  font-size:clamp(2rem,6vw,4.5rem);
+  font-weight:900;
+  letter-spacing:0.12em;
+  text-align:center;
+  opacity:0;
+  transform:translateY(30px) scale(0.9);
+  animation: preReveal 1s cubic-bezier(.22,1,.36,1) 0.3s forwards;
+  text-shadow: 0 0 60px rgba(201,153,42,0.4);
+}
+.pre-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--gold-pale);
+  font-size:clamp(0.9rem,2.5vw,1.3rem);
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  margin-top:0.6rem;
+  opacity:0;
+  animation: preReveal 1s ease 0.8s forwards;
+}
+.pre-bar{
+  width:0;height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin-top:2rem;
+  animation: preBar 1.8s ease 0.5s forwards;
+  border-radius:2px;
+}
+.pre-particles{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
+}
+.pre-particle{
+  position:absolute;
+  width:4px;height:4px;border-radius:50%;
+  background:var(--gold);
+  opacity:0;
+  animation: floatParticle var(--dur, 4s) ease-in-out var(--delay,0s) infinite;
+}
+
+@keyframes preReveal{
+  to{opacity:1;transform:none;}
+}
+@keyframes preBar{
+  to{width:220px;}
+}
+@keyframes floatParticle{
+  0%{opacity:0;transform:translateY(0) scale(0);}
+  20%{opacity:0.6;}
+  80%{opacity:0.3;}
+  100%{opacity:0;transform:translateY(-100vh) scale(1.5);}
+}
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 5%;
+  transition:all 0.4s ease;
+  background:transparent;
+}
+nav.scrolled{
+  background:rgba(250,246,238,0.95);
+  backdrop-filter:blur(12px);
+  box-shadow:0 2px 30px rgba(201,153,42,0.12);
+  padding:0.8rem 5%;
+}
+.nav-logo{
+  font-family:'Cinzel Decorative',serif;
+  color:var(--gold);
+  font-size:1.2rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-decoration:none;
+  transition:color 0.3s;
+}
+nav.scrolled .nav-logo{color:var(--burgundy);}
+.nav-links{
+  display:flex;gap:2rem;list-style:none;
+}
+.nav-links a{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:rgba(250,246,238,0.85);
+  transition:color 0.3s;
+  position:relative;
+}
+nav.scrolled .nav-links a{color:var(--charcoal);}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;
+  background:var(--gold);transition:width 0.3s;
+}
+.nav-links a:hover::after{width:100%;}
+.nav-links a:hover{color:var(--gold);}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:2px;background:var(--gold-pale);border-radius:2px;transition:all 0.3s;}
+nav.scrolled .hamburger span{background:var(--charcoal);}
+
+.mobile-menu{
+  display:none;position:fixed;inset:0;z-index:99;
+  background:var(--charcoal);
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-family:'Cinzel Decorative',serif;
+  color:var(--gold);
+  font-size:1.4rem;
+  text-decoration:none;
+  letter-spacing:0.1em;
+  transition:color 0.3s;
+}
+.mobile-menu a:hover{color:var(--gold-light);}
+.mobile-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  font-size:2rem;color:var(--gold-pale);cursor:pointer;
+  background:none;border:none;line-height:1;
+}
+
+/* =============================================
+   HERO
+   ============================================= */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  overflow:hidden;
+  background:var(--charcoal);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('pha.jpg');
+  background-size:cover;background-position:center top;
+  filter:brightness(0.35) saturate(1.2);
+  transform:scale(1.05);
+  transition:transform 0.1s ease-out;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    135deg,
+    rgba(124,29,46,0.45) 0%,
+    rgba(30,26,20,0.7) 50%,
+    rgba(201,153,42,0.2) 100%
+  );
+}
+/* Gold light sweep */
+.hero-sweep{
+  position:absolute;
+  top:-50%;left:-30%;
+  width:60%;height:200%;
+  background:linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(201,153,42,0.06) 50%,
+    transparent 60%
+  );
+  animation:sweep 6s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes sweep{
+  from{transform:translateX(0);}
+  to{transform:translateX(80vw);}
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 8% 0 8%;
+  max-width:900px;
+}
+.hero-eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--gold-light);
+  font-size:clamp(0.85rem,2vw,1.1rem);
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 0.8s ease 1.2s forwards;
+  display:flex;align-items:center;gap:1rem;
+}
+.hero-eyebrow::before{
+  content:'';display:block;width:40px;height:1px;background:var(--gold);
+}
+.hero-name{
+  font-family:'Cinzel Decorative',serif;
+  font-weight:900;
+  font-size:clamp(3rem,9vw,8rem);
+  line-height:0.92;
+  color:var(--white);
+  margin-top:1rem;
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeUp 1s ease 1.5s forwards;
+}
+.hero-name span{
+  display:block;
+  color:var(--gold);
+  -webkit-text-stroke:1px var(--gold-light);
+  font-size:0.65em;
+}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2.5vw,1.6rem);
+  font-weight:300;
+  color:rgba(255,255,255,0.8);
+  margin-top:1.5rem;
+  line-height:1.5;
+  max-width:500px;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 0.8s ease 1.9s forwards;
+}
+.hero-ctas{
+  margin-top:2.5rem;
+  display:flex;gap:1.2rem;flex-wrap:wrap;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 0.8s ease 2.2s forwards;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--charcoal);
+  font-family:'Montserrat',sans-serif;
+  font-size:0.78rem;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:1rem 2.2rem;border-radius:50px;
+  text-decoration:none;
+  transition:all 0.3s;
+  box-shadow:0 8px 30px rgba(201,153,42,0.35);
+}
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 40px rgba(201,153,42,0.5);
+}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  border:1.5px solid rgba(255,255,255,0.4);
+  color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  font-size:0.78rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:1rem 2.2rem;border-radius:50px;
+  text-decoration:none;
+  transition:all 0.3s;
+  backdrop-filter:blur(4px);
+}
+.btn-outline:hover{
+  border-color:var(--gold);color:var(--gold);
+  transform:translateY(-3px);
+}
+
+/* Stats strip */
+.hero-stats{
+  position:absolute;bottom:0;left:0;right:0;
+  display:flex;justify-content:center;gap:0;
+  background:rgba(250,246,238,0.07);
+  backdrop-filter:blur(10px);
+  border-top:1px solid rgba(201,153,42,0.2);
+  opacity:0;
+  animation:fadeUp 0.8s ease 2.5s forwards;
+}
+.hero-stat{
+  flex:1;max-width:200px;
+  text-align:center;
+  padding:1.5rem 1rem;
+  border-right:1px solid rgba(201,153,42,0.15);
+}
+.hero-stat:last-child{border-right:none;}
+.hero-stat .num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.3rem,3vw,2rem);
+  color:var(--gold);font-weight:700;
+  display:block;
+}
+.hero-stat .lbl{
+  font-size:0.6rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:rgba(255,255,255,0.6);
+  margin-top:0.2rem;display:block;
+}
+
+/* =============================================
+   SECTION COMMONS
+   ============================================= */
+section{position:relative;}
+.section-inner{
+  max-width:1140px;
+  margin:0 auto;
+  padding:0 5%;
+}
+.section-label{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:0.85rem;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:flex;align-items:center;gap:0.8rem;
+  margin-bottom:1rem;
+}
+.section-label::before{
+  content:'';width:30px;height:1px;background:var(--gold);
+}
+.section-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  color:var(--charcoal);
+  line-height:1.15;
+  margin-bottom:1.5rem;
+}
+.section-title.light{color:var(--white);}
+.section-title em{color:var(--gold);font-style:normal;}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:none;}
+}
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-left{
+  opacity:0;transform:translateX(-40px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-left.visible{opacity:1;transform:none;}
+.reveal-right{
+  opacity:0;transform:translateX(40px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-right.visible{opacity:1;transform:none;}
+
+/* =============================================
+   ABOUT
+   ============================================= */
+#about{
+  padding:7rem 0 6rem;
+  background:var(--ivory);
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  align-items:center;
+}
+.about-photo-wrap{
+  position:relative;
+}
+.about-photo-frame{
+  position:relative;
+  border-radius:var(--radius);
+  overflow:hidden;
+  aspect-ratio:4/5;
+}
+.about-photo-frame img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 0.6s ease;
+}
+.about-photo-frame:hover img{transform:scale(1.04);}
+.about-photo-frame::before{
+  content:'';
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(
+    to top,
+    rgba(124,29,46,0.3) 0%,
+    transparent 60%
+  );
+}
+/* Gold corner accent */
+.about-photo-wrap::before{
+  content:'';
+  position:absolute;
+  top:-18px;right:-18px;
+  width:70%;height:70%;
+  border:2px solid var(--gold);
+  border-radius:var(--radius);
+  z-index:-1;
+  opacity:0.5;
+}
+.about-photo-wrap::after{
+  content:'';
+  position:absolute;
+  bottom:-18px;left:-18px;
+  width:50%;height:50%;
+  border:1px solid var(--gold-pale);
+  border-radius:var(--radius);
+  z-index:-1;
+}
+.about-badge{
+  position:absolute;
+  bottom:-1rem;right:-1.5rem;
+  background:linear-gradient(135deg,var(--burgundy),var(--burgundy-lt));
+  color:var(--white);
+  border-radius:50%;
+  width:110px;height:110px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  box-shadow:0 8px 30px rgba(124,29,46,0.35);
+  z-index:2;
+}
+.about-badge .yr{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.5rem;font-weight:700;
+  color:var(--gold-light);
+  line-height:1;
+}
+.about-badge .yl{
+  font-size:0.55rem;letter-spacing:0.08em;
+  text-transform:uppercase;margin-top:0.3rem;
+  opacity:0.85;
+}
+
+.about-text p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;line-height:1.8;
+  color:var(--warm-grey);
+  margin-bottom:1.2rem;
+}
+.about-text p strong{color:var(--charcoal);font-weight:600;}
+.about-awards{
+  display:flex;flex-direction:column;gap:0.8rem;
+  margin-top:2rem;
+}
+.award-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:0.9rem 1.2rem;
+  background:var(--white);
+  border-radius:10px;
+  border-left:3px solid var(--gold);
+  box-shadow:var(--shadow-sm);
+}
+.award-icon{font-size:1.3rem;}
+.award-text{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.78rem;
+  font-weight:600;letter-spacing:0.05em;
+  color:var(--charcoal);
+}
+.award-year{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:0.85rem;
+  color:var(--gold);
+  margin-left:auto;white-space:nowrap;
+}
+
+/* =============================================
+   DISCOGRAPHY
+   ============================================= */
+#discographie{
+  padding:7rem 0;
+  background:var(--charcoal);
+  overflow:hidden;
+}
+#discographie .section-label{color:var(--gold-light);}
+#discographie .section-title{color:var(--white);}
+
+.disco-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:1.8rem;
+  margin-top:3rem;
+}
+.album-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,153,42,0.15);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:all 0.4s ease;
+  cursor:pointer;
+}
+.album-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--gold);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+.album-cover{
+  aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.album-cover-bg{
+  position:absolute;inset:0;
+  background:var(--cover-bg, linear-gradient(135deg,#2a1a08,#5c3a1e));
+  transition:transform 0.5s;
+}
+.album-card:hover .album-cover-bg{transform:scale(1.05);}
+.album-cover-art{
+  position:relative;z-index:1;
+  font-family:'Cinzel Decorative',serif;
+  font-size:2.5rem;
+  color:var(--gold);
+  text-shadow:0 0 40px rgba(201,153,42,0.5);
+  text-align:center;
+  line-height:1.2;
+}
+.album-year-tag{
+  position:absolute;top:1rem;right:1rem;z-index:2;
+  background:var(--gold);
+  color:var(--charcoal);
+  font-size:0.65rem;font-weight:700;
+  letter-spacing:0.1em;padding:0.3rem 0.7rem;
+  border-radius:20px;
+}
+.album-info{padding:1.3rem;}
+.album-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.1rem;color:var(--white);font-weight:700;
+}
+.album-desc{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem;color:rgba(255,255,255,0.55);
+  margin-top:0.4rem;font-style:italic;
+}
+
+/* =============================================
+   GALLERY
+   ============================================= */
+#galerie{
+  padding:7rem 0;
+  background:var(--cream);
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:auto auto;
+  gap:0.8rem;
+  margin-top:3rem;
+}
+.gal-item{
+  position:relative;overflow:hidden;border-radius:10px;
+  cursor:pointer;
+}
+.gal-item:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:3/4;}
+.gal-item:nth-child(2){aspect-ratio:1;}
+.gal-item:nth-child(3){aspect-ratio:1;}
+.gal-item:nth-child(4){aspect-ratio:1;}
+.gal-item:nth-child(5){aspect-ratio:1;}
+
+.gal-item img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 0.6s ease;
+}
+.gal-item:hover img{transform:scale(1.08);}
+.gal-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,29,46,0.6),rgba(201,153,42,0.3));
+  opacity:0;
+  transition:opacity 0.4s;
+  display:flex;align-items:center;justify-content:center;
+}
+.gal-item:hover .gal-overlay{opacity:1;}
+.gal-overlay span{
+  font-family:'Cinzel Decorative',serif;
+  color:var(--white);font-size:2rem;
+  opacity:0;transform:scale(0.5);
+  transition:all 0.3s ease 0.1s;
+}
+.gal-item:hover .gal-overlay span{opacity:1;transform:scale(1);}
+
+/* =============================================
+   CAREER TIMELINE
+   ============================================= */
+#parcours{
+  padding:7rem 0;
+  background:linear-gradient(135deg,var(--burgundy) 0%,#4A0D1A 100%);
+  overflow:hidden;
+}
+#parcours .section-label{color:var(--gold-light);}
+#parcours .section-title{color:var(--white);}
+
+.timeline{
+  position:relative;
+  margin-top:4rem;
+  padding-left:2rem;
+}
+.timeline::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:1.5px;
+  background:linear-gradient(to bottom,transparent,var(--gold),var(--gold-light),var(--gold),transparent);
+}
+.tl-item{
+  position:relative;
+  padding:0 0 3rem 3rem;
+  opacity:0;transform:translateX(-30px);
+  transition:all 0.7s ease;
+}
+.tl-item.visible{opacity:1;transform:none;}
+.tl-dot{
+  position:absolute;left:-7px;top:4px;
+  width:15px;height:15px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 20px rgba(201,153,42,0.6);
+  border:2px solid var(--burgundy);
+}
+.tl-year{
+  font-family:'Cinzel Decorative',serif;
+  font-size:0.85rem;color:var(--gold);
+  letter-spacing:0.1em;margin-bottom:0.4rem;
+}
+.tl-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:1rem;font-weight:700;
+  color:var(--white);margin-bottom:0.4rem;
+}
+.tl-desc{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;color:rgba(255,255,255,0.65);
+  line-height:1.6;
+}
+
+/* =============================================
+   LA CENTRALE COMPANY
+   ============================================= */
+#agence{
+  padding:7rem 0;
+  background:var(--ivory);
+}
+.agence-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+}
+.agence-img{
+  border-radius:var(--radius);
+  overflow:hidden;aspect-ratio:4/3;
+}
+.agence-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.5s;
+}
+.agence-img:hover img{transform:scale(1.04);}
+.agence-logo-wrap{
+  position:relative;
+  width:100%;height:100%;min-height:320px;
+  background:linear-gradient(135deg,var(--charcoal),#2a2018);
+  border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1rem;
+}
+.agence-logo-icon{
+  width:100px;height:100px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+  box-shadow:0 10px 40px rgba(201,153,42,0.3);
+}
+.agence-logo-name{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.4rem;color:var(--gold);
+  font-weight:700;letter-spacing:0.05em;text-align:center;
+}
+.agence-logo-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;color:rgba(255,255,255,0.5);
+  font-size:0.95rem;letter-spacing:0.2em;
+}
+
+.agence-services{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+  margin-top:2rem;
+}
+.service-card{
+  background:var(--white);
+  border-radius:10px;
+  padding:1.2rem;
+  border:1px solid var(--gold-pale);
+  transition:all 0.3s;
+}
+.service-card:hover{
+  border-color:var(--gold);
+  box-shadow:var(--shadow);
+  transform:translateY(-4px);
+}
+.service-icon{font-size:1.5rem;margin-bottom:0.6rem;}
+.service-name{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.78rem;font-weight:700;
+  letter-spacing:0.05em;color:var(--charcoal);
+}
+.service-desc{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.9rem;color:var(--warm-grey);
+  margin-top:0.3rem;font-style:italic;
+}
+
+/* =============================================
+   CONTACT
+   ============================================= */
+#contact{
+  padding:7rem 0 5rem;
+  background:var(--charcoal);
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';
+  position:absolute;top:-100px;right:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,153,42,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+#contact .section-label{color:var(--gold-light);}
+#contact .section-title{color:var(--white);}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  margin-top:3rem;
+}
+.contact-info p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;color:rgba(255,255,255,0.65);
+  line-height:1.7;margin-bottom:2rem;
+}
+.contact-links{display:flex;flex-direction:column;gap:1rem;}
+.contact-link{
+  display:flex;align-items:center;gap:1rem;
+  text-decoration:none;
+  padding:1rem 1.4rem;
+  border:1px solid rgba(201,153,42,0.2);
+  border-radius:10px;
+  background:rgba(255,255,255,0.03);
+  transition:all 0.3s;
+}
+.contact-link:hover{
+  border-color:var(--gold);
+  background:rgba(201,153,42,0.05);
+  transform:translateX(6px);
+}
+.cl-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.cl-text{display:flex;flex-direction:column;}
+.cl-label{
+  font-size:0.65rem;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--gold);
+}
+.cl-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;color:rgba(255,255,255,0.8);
+  margin-top:0.1rem;
+}
+
+.contact-form{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,153,42,0.15);
+  border-radius:var(--radius);
+  padding:2.5rem;
+}
+.form-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.1rem;color:var(--gold);
+  margin-bottom:1.5rem;
+}
+.form-group{margin-bottom:1.2rem;}
+.form-group label{
+  display:block;font-size:0.7rem;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);margin-bottom:0.5rem;
+}
+.form-group input,
+.form-group textarea,
+.form-group select{
+  width:100%;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(201,153,42,0.2);
+  border-radius:8px;
+  padding:0.9rem 1.2rem;
+  color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  font-size:0.9rem;
+  outline:none;
+  transition:border-color 0.3s;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{border-color:var(--gold);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-group select option{background:#1E1A14;color:var(--white);}
+.btn-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--charcoal);
+  font-family:'Montserrat',sans-serif;
+  font-size:0.8rem;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;
+  border:none;cursor:pointer;
+  padding:1.1rem;border-radius:50px;
+  transition:all 0.3s;
+  box-shadow:0 8px 30px rgba(201,153,42,0.3);
+}
+.btn-submit:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 40px rgba(201,153,42,0.5);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer{
+  background:#100D08;
+  text-align:center;padding:2rem 5%;
+  border-top:1px solid rgba(201,153,42,0.12);
+}
+footer .f-logo{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.3rem;color:var(--gold);font-weight:700;
+  letter-spacing:0.1em;display:block;margin-bottom:0.5rem;
+}
+footer p{
+  font-size:0.72rem;
+  color:rgba(255,255,255,0.3);
+  letter-spacing:0.08em;
+}
+footer p a{color:var(--gold);text-decoration:none;}
+
+/* =============================================
+   SCROLL PROGRESS BAR
+   ============================================= */
+#progress{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--burgundy),var(--gold),var(--gold-light));
+  z-index:200;width:0%;
+  transition:width 0.1s linear;
+}
+
+/* =============================================
+   FLOATING MUSIC NOTE
+   ============================================= */
+.music-float{
+  position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;
+  width:50px;height:50px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  box-shadow:0 8px 30px rgba(201,153,42,0.4);
+  cursor:pointer;
+  animation:pulse 2.5s ease-in-out infinite;
+  text-decoration:none;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 8px 30px rgba(201,153,42,0.4);}
+  50%{box-shadow:0 8px 50px rgba(201,153,42,0.7), 0 0 0 10px rgba(201,153,42,0.1);}
+}
+
+/* =============================================
+   MEDIA QUERIES
+   ============================================= */
+@media(max-width:900px){
+  .about-grid,.agence-grid,.contact-grid{
+    grid-template-columns:1fr;gap:2.5rem;
+  }
+  .about-photo-wrap{max-width:420px;margin:0 auto;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .gal-item:nth-child(1){grid-column:span 2;grid-row:span 1;aspect-ratio:16/9;}
+  .gal-item:nth-child(n){aspect-ratio:1;}
+  .agence-services{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;}
+  .hero-stat{min-width:50%;}
+}
+
+@media(max-width:700px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero-content{padding:0 6%;}
+  .disco-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .gal-item:nth-child(1){grid-column:1;grid-row:1;aspect-ratio:3/4;}
+  .contact-form{padding:1.5rem;}
+}
+
+@media(max-width:480px){
+  .disco-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .gal-item:nth-child(1){grid-column:1;}
+  .hero-stats{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-particles" id="particles"></div>
+  <div class="pre-logo">RICHARD FLASH</div>
+  <div class="pre-sub">Le Zoukeur Afro du Bénin</div>
+  <div class="pre-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">RF</a>
+  <ul class="nav-links">
+    <li><a href="#about">Artiste</a></li>
+    <li><a href="#discographie">Discographie</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#agence">La Centrale</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" class="mm-link">Artiste</a>
+  <a href="#discographie" class="mm-link">Discographie</a>
+  <a href="#galerie" class="mm-link">Galerie</a>
+  <a href="#parcours" class="mm-link">Parcours</a>
+  <a href="#agence" class="mm-link">La Centrale</a>
+  <a href="#contact" class="mm-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-sweep"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Le Zoukeur Afro du Bénin</div>
+    <h1 class="hero-name">
+      Richard
+      <span>Flash</span>
+    </h1>
+    <p class="hero-tagline">Auteur · Compositeur · Interprète<br>Une voix qui traverse les frontières</p>
+    <div class="hero-ctas">
+      <a href="#discographie" class="btn-primary">🎵 Découvrir la Musique</a>
+      <a href="#contact" class="btn-outline">📩 Réserver une Prestation</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num">132K</span>
+      <span class="lbl">Fans Facebook</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">4</span>
+      <span class="lbl">Albums</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">20+</span>
+      <span class="lbl">Ans de Carrière</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">3</span>
+      <span class="lbl">Continents</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">🏆</span>
+      <span class="lbl">Meilleur Artiste 2016</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal-left">
+        <div class="about-photo-frame">
+          <img src="phb.jpg" alt="Richard Flash" onerror="this.style.background='linear-gradient(135deg,#2a1a08,#7C1D2E)';this.style.display='block';this.style.minHeight='400px';"/>
+        </div>
+        <div class="about-badge">
+          <span class="yr">2002</span>
+          <span class="yl">Depuis</span>
+        </div>
+      </div>
+
+      <div class="about-text reveal-right">
+        <div class="section-label">À Propos</div>
+        <h2 class="section-title">L'Icône du <em>Zouk Afro</em></h2>
+        <div class="about-text">
+          <p>
+            <strong>Richard Flash</strong>, de son vrai nom Richard Kakpo, est né le 20 février 1984 à Agatogbo, au Bénin. Autodidacte aux dons innés, il forge son talent entre les scènes de Cotonou, les radios et les nuits blanches des grandes villes africaines et européennes.
+          </p>
+          <p>
+            Surnommé <strong>« Le Zoukeur Afro du Bénin »</strong>, Richard Flash est bien plus qu'un chanteur — c'est une âme musicale qui marie les sonorités caribéennes du Zouk aux racines profondes de l'Afrique. Sa voix suave et sa présence scénique magnétique en font l'une des figures les plus admirées de la musique béninoise.
+          </p>
+          <p>
+            Après des tournées aux <strong>États-Unis, à Dubaï, en France, en Allemagne et au Canada</strong>, il est aujourd'hui reconnu au-delà des frontières comme un artiste complet, humaniste, et engagé.
+          </p>
+        </div>
+        <div class="about-awards">
+          <div class="award-item reveal" style="transition-delay:0.1s">
+            <span class="award-icon">🏆</span>
+            <span class="award-text">Meilleur Artiste de l'Année au Bénin</span>
+            <span class="award-year">2016</span>
+          </div>
+          <div class="award-item reveal" style="transition-delay:0.2s">
+            <span class="award-icon">🌍</span>
+            <span class="award-text">Personnalité Humanitaire de l'Année</span>
+            <span class="award-year">2019</span>
+          </div>
+          <div class="award-item reveal" style="transition-delay:0.3s">
+            <span class="award-icon">🎖️</span>
+            <span class="award-text">Prix Spécial — Trophées des Musiques, Brazzaville</span>
+            <span class="award-year">2023</span>
+          </div>
+          <div class="award-item reveal" style="transition-delay:0.4s">
+            <span class="award-icon">🏅</span>
+            <span class="award-text">Meilleure Agence Événementielle — Bénin Showbiz Awards</span>
+            <span class="award-year">2023</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOGRAPHIE -->
+<section id="discographie">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Œuvres</div>
+      <h2 class="section-title light">Sa <em>Discographie</em></h2>
+    </div>
+    <div class="disco-grid">
+      <div class="album-card reveal" style="transition-delay:0.1s">
+        <div class="album-cover">
+          <div class="album-cover-bg" style="--cover-bg:linear-gradient(135deg,#1a0a02,#6B3E10);"></div>
+          <div class="album-cover-art">🎵<br>Kissto</div>
+          <div class="album-year-tag">2002</div>
+        </div>
+        <div class="album-info">
+          <div class="album-title">Kissto</div>
+          <div class="album-desc">Le premier album — 7 titres Zouk love qui ont fait exploser la scène béninoise</div>
+        </div>
+      </div>
+
+      <div class="album-card reveal" style="transition-delay:0.2s">
+        <div class="album-cover">
+          <div class="album-cover-bg" style="--cover-bg:linear-gradient(135deg,#0a1a1a,#1A5C6B);"></div>
+          <div class="album-cover-art">💫<br>Zé-Kêmi</div>
+          <div class="album-year-tag">2005</div>
+        </div>
+        <div class="album-info">
+          <div class="album-title">Zé-Kêmi</div>
+          <div class="album-desc">Le deuxième opus — plus de profondeur, des harmonies raffinées</div>
+        </div>
+      </div>
+
+      <div class="album-card reveal" style="transition-delay:0.3s">
+        <div class="album-cover">
+          <div class="album-cover-bg" style="--cover-bg:linear-gradient(135deg,#1a0212,#6B103A);"></div>
+          <div class="album-cover-art">❤️<br>Je Veux</div>
+          <div class="album-year-tag">2010</div>
+        </div>
+        <div class="album-info">
+          <div class="album-title">Je Veux</div>
+          <div class="album-desc">Sorti en France — 10 titres de pur Zouk love, avec une reprise de King Mensah</div>
+        </div>
+      </div>
+
+      <div class="album-card reveal" style="transition-delay:0.4s">
+        <div class="album-cover">
+          <div class="album-cover-bg" style="--cover-bg:linear-gradient(135deg,#0d1a00,#2E6B10);"></div>
+          <div class="album-cover-art">🌍<br>Kpatagnon</div>
+          <div class="album-year-tag">2015</div>
+        </div>
+        <div class="album-info">
+          <div class="album-title">Kpatagnon</div>
+          <div class="album-desc">World music, salsa, Agbadja — une odyssée musicale africaine et universelle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Photos</div>
+      <h2 class="section-title">Moments <em>Inoubliables</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-item reveal" style="transition-delay:0.1s">
+        <img src="pha.jpg" alt="Richard Flash" onerror="this.src='';this.parentElement.style.background='linear-gradient(135deg,#7C1D2E,#C9992A)';"/>
+        <div class="gal-overlay"><span>✦</span></div>
+      </div>
+      <div class="gal-item reveal" style="transition-delay:0.2s">
+        <img src="phb.jpg" alt="Richard Flash" onerror="this.src='';this.parentElement.style.background='linear-gradient(135deg,#1E1A14,#C9992A)';"/>
+        <div class="gal-overlay"><span>✦</span></div>
+      </div>
+      <div class="gal-item reveal" style="transition-delay:0.3s">
+        <img src="phc.jpg" alt="Richard Flash" onerror="this.src='';this.parentElement.style.background='linear-gradient(135deg,#2E1A00,#7C1D2E)';"/>
+        <div class="gal-overlay"><span>✦</span></div>
+      </div>
+      <div class="gal-item reveal" style="transition-delay:0.2s">
+        <img src="phc.jpg" alt="Richard Flash scène" onerror="this.src='';this.parentElement.style.background='linear-gradient(135deg,#0d1a00,#C9992A)';"/>
+        <div class="gal-overlay"><span>✦</span></div>
+      </div>
+      <div class="gal-item reveal" style="transition-delay:0.3s">
+        <img src="phd.jpg" alt="Richard Flash live" onerror="this.src='';this.parentElement.style.background='linear-gradient(135deg,#1a0212,#6B103A)';"/>
+        <div class="gal-overlay"><span>✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Histoire</div>
+      <h2 class="section-title light">Un <em>Parcours</em> d'Exception</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1984</div>
+        <div class="tl-title">Naissance à Agatogbo</div>
+        <div class="tl-desc">Richard Kakpo naît dans un village béninois. La musique coule dans ses veines dès l'enfance — son père était le principal chanteur du village.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1995</div>
+        <div class="tl-title">Stage en Côte d'Ivoire</div>
+        <div class="tl-desc">Il part se former en prise de son à Abidjan. À son retour au Bénin, il devient DJ au légendaire Memphis Club de Cotonou.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1997</div>
+        <div class="tl-title">Radio Star Bénin</div>
+        <div class="tl-desc">Il intègre Radio Star comme animateur, avant d'en devenir Directeur des Programmes. Sa voix envahit tous les foyers béninois.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2002</div>
+        <div class="tl-title">Premier album « Kissto »</div>
+        <div class="tl-desc">Une entrée fracassante dans le showbiz. 7 titres Zouk love qui révèlent au Bénin et à l'Afrique une nouvelle star.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2010 — 2015</div>
+        <div class="tl-title">Conquête internationale</div>
+        <div class="tl-desc">Concerts sold-out à Chicago, Paris, Montréal, Berlin... Il collabore avec King Mensah, Magic System, Yèmi Aladé.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2016</div>
+        <div class="tl-title">Meilleur Artiste de l'Année</div>
+        <div class="tl-desc">Sacré au Palais des Congrès de Cotonou lors du Bénin Top 10 — une consécration nationale bien méritée.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2019</div>
+        <div class="tl-title">Tournée USA & Dubaï</div>
+        <div class="tl-desc">Honoré du titre de Personnalité Humanitaire de l'Année. La diaspora africaine l'accueille en héros.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2020</div>
+        <div class="tl-title">La Centrale Company</div>
+        <div class="tl-desc">Il crée son agence d'événementiel, de booking et de communication à Cotonou — et accompagne les plus grands talents béninois.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2023</div>
+        <div class="tl-title">Prix à Brazzaville & Showbiz Awards</div>
+        <div class="tl-desc">Prix spécial aux Trophées des Musiques au Congo, et Meilleure Agence Événementielle aux Bénin Showbiz Awards.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENCE -->
+<section id="agence">
+  <div class="section-inner">
+    <div class="agence-grid">
+      <div class="reveal-left">
+        <div class="agence-logo-wrap">
+          <div class="agence-logo-icon">🏢</div>
+          <div class="agence-logo-name">La Centrale<br>Company</div>
+          <div class="agence-logo-sub">Cotonou, Bénin · Depuis 2020</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="section-label">Agence</div>
+        <h2 class="section-title">Au-delà <em>de la Musique</em></h2>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--warm-grey);line-height:1.7;margin-bottom:1.5rem;">
+          En 2020, Richard Flash crée <strong style="color:var(--charcoal);">La Centrale Company</strong>, une agence de référence au Bénin spécialisée en événementiel, booking et communication. Sous ses ailes, des artistes comme Vano Baby, Axel Merryl et Credo enchaînent les succès.
+        </p>
+        <div class="agence-services">
+          <div class="service-card reveal" style="transition-delay:0.1s">
+            <div class="service-icon">🎪</div>
+            <div class="service-name">Événementiel</div>
+            <div class="service-desc">Organisation de concerts, galas et soirées prestige</div>
+          </div>
+          <div class="service-card reveal" style="transition-delay:0.2s">
+            <div class="service-icon">🎤</div>
+            <div class="service-name">Booking Artistique</div>
+            <div class="service-desc">Réservation et management d'artistes professionnels</div>
+          </div>
+          <div class="service-card reveal" style="transition-delay:0.3s">
+            <div class="service-icon">📡</div>
+            <div class="service-name">Communication</div>
+            <div class="service-desc">Stratégie digitale et promotion artistique</div>
+          </div>
+          <div class="service-card reveal" style="transition-delay:0.4s">
+            <div class="service-icon">🌟</div>
+            <div class="service-name">Management</div>
+            <div class="service-desc">Accompagnement sur mesure des jeunes talents</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:0.5rem;">
+      <div class="section-label" style="justify-content:center;">Réservations</div>
+      <h2 class="section-title light">Travaillons <em>Ensemble</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <p>
+          Pour toute prestation, collaboration artistique, ou événement privé ou corporate, contactez directement l'équipe de Richard Flash. Un artiste de classe mondiale à votre service.
+        </p>
+        <div class="contact-links">
+          <a href="https://www.facebook.com/richardflashofficiel" target="_blank" class="contact-link">
+            <div class="cl-icon">📘</div>
+            <div class="cl-text">
+              <span class="cl-label">Facebook Officiel</span>
+              <span class="cl-val">@richardflashofficiel</span>
+            </div>
+          </a>
+          <a href="#" class="contact-link">
+            <div class="cl-icon">📍</div>
+            <div class="cl-text">
+              <span class="cl-label">Localisation</span>
+              <span class="cl-val">Cotonou, Bénin</span>
+            </div>
+          </a>
+          <a href="#" class="contact-link">
+            <div class="cl-icon">💬</div>
+            <div class="cl-text">
+              <span class="cl-label">Message Direct</span>
+              <span class="cl-val">Via WhatsApp / Facebook DM</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <div class="form-title">Envoyer un Message</div>
+        <div class="form-group">
+          <label>Votre Nom</label>
+          <input type="text" placeholder="Prénom & Nom"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="votre@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Type de Prestation</label>
+          <select>
+            <option>Concert / Show</option>
+            <option>Événement Privé</option>
+            <option>Mariage / Gala</option>
+            <option>Collaboration Artistique</option>
+            <option>Corporate Event</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Décrivez votre projet, la date souhaitée et le lieu..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="this.textContent='✅ Message Envoyé !';setTimeout(()=>this.textContent='Envoyer le Message',3000)">
+          Envoyer le Message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-logo">RICHARD FLASH</span>
+  <p>© 2025 Richard Flash — Le Zoukeur Afro du Bénin · 
+    <a href="https://www.facebook.com/richardflashofficiel" target="_blank">Facebook Officiel</a>
+  </p>
+  <p style="margin-top:0.4rem;">Site conçu par <a href="#">Novasoir Agency</a></p>
+</footer>
+
+<!-- Floating WhatsApp/Contact Button -->
+<a href="https://www.facebook.com/richardflashofficiel" target="_blank" class="music-float" title="Contacter Richard Flash">🎵</a>
+
+<script>
+/* =============================================
+   PARTICLES IN PRELOADER
+   ============================================= */
+const container = document.getElementById('particles');
+for(let i=0;i<25;i++){
+  const p = document.createElement('div');
+  p.className='pre-particle';
+  p.style.cssText=`
+    left:${Math.random()*100}%;
+    top:${80+Math.random()*20}%;
+    --dur:${3+Math.random()*4}s;
+    --delay:${Math.random()*3}s;
+    width:${2+Math.random()*4}px;
+    height:${2+Math.random()*4}px;
+    opacity:${0.3+Math.random()*0.7};
+  `;
+  container.appendChild(p);
+}
+
+/* =============================================
+   PRELOADER DISMISS
+   ============================================= */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('preloader').classList.add('done');
+    document.body.style.overflow='auto';
+  }, 2800);
+});
+document.body.style.overflow='hidden';
+
+/* =============================================
+   SCROLL PROGRESS
+   ============================================= */
+window.addEventListener('scroll',()=>{
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progress').style.width = (scrollTop/docHeight*100)+'%';
+
+  // Navbar
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', scrollTop>80);
+
+  // Parallax hero
+  const bg = document.getElementById('heroBg');
+  if(bg) bg.style.transform = `scale(1.05) translateY(${scrollTop*0.3}px)`;
+});
+
+/* =============================================
+   INTERSECTION OBSERVER FOR REVEALS
+   ============================================= */
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.tl-item');
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+    }
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(el=>obs.observe(el));
+
+/* =============================================
+   MOBILE MENU
+   ============================================= */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileClose = document.getElementById('mobileClose');
+hamburger.addEventListener('click',()=>mobileMenu.classList.add('open'));
+mobileClose.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+document.querySelectorAll('.mm-link').forEach(a=>{
+  a.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+});
+
+/* =============================================
+   SMOOTH SCROLL
+   ============================================= */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',(e)=>{
+    const href = a.getAttribute('href');
+    if(href==='#') return;
+    const target = document.querySelector(href);
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+
+/* Number counter animation */
+function animateCount(el, target, suffix=''){
+  let start=0;
+  const inc = target/60;
+  const timer = setInterval(()=>{
+    start+=inc;
+    if(start>=target){clearInterval(timer);el.textContent=target+suffix;}
+    else el.textContent=Math.floor(start)+suffix;
+  },16);
+}
+const statObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const nums = e.target.querySelectorAll('.num');
+      nums.forEach(n=>{
+        const t = n.textContent;
+        if(t==='132K') animateCount(n,132,'K');
+        else if(t==='4') animateCount(n,4,'');
+        else if(t==='20+') animateCount(n,20,'+');
+        else if(t==='3') animateCount(n,3,'');
+      });
+      statObs.disconnect();
+    }
+  });
+},{threshold:0.5});
+const statsEl = document.querySelector('.hero-stats');
+if(statsEl) statObs.observe(statsEl);
+</script>
+</body>
+</html>
